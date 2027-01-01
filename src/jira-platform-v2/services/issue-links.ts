@@ -6,7 +6,7 @@ import type { IssueLink, LinkIssueRequestJsonBean } from "../types/index.ts";
 /**
  * Create issue link
  *
- * Creates a link between two issues. Use this operation to indicate a relationship between two issues and optionally add a comment to the from (outward) issue. To use this resource the site must have [Issue Linking](https://confluence.atlassian.com/x/yoXKM) enabled.
+ * Creates a link between two issues. Use this operation to indicate a relationship between two issues and optionally add a comment to the issue identified by `inwardIssue`. To use this resource the site must have [Issue Linking](https://confluence.atlassian.com/x/yoXKM) enabled.
  *
  * This resource returns nothing on the creation of an issue link. To obtain the ID of the issue link, use `https://your-domain.atlassian.net/rest/api/2/issue/[linked issue key]?fields=issuelinks`.
  *
@@ -130,7 +130,7 @@ export function createIssueLinksService(ctx: ClientContext) {
     /**
      * Create issue link
      *
-     * Creates a link between two issues. Use this operation to indicate a relationship between two issues and optionally add a comment to the from (outward) issue. To use this resource the site must have [Issue Linking](https://confluence.atlassian.com/x/yoXKM) enabled.
+     * Creates a link between two issues. Use this operation to indicate a relationship between two issues and optionally add a comment to the issue identified by `inwardIssue`. To use this resource the site must have [Issue Linking](https://confluence.atlassian.com/x/yoXKM) enabled.
      *
      * This resource returns nothing on the creation of an issue link. To obtain the ID of the issue link, use `https://your-domain.atlassian.net/rest/api/2/issue/[linked issue key]?fields=issuelinks`.
      *

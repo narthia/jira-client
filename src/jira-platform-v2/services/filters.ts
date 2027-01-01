@@ -537,9 +537,7 @@ export function getColumns(
  *
  * Sets the columns for a filter. Only navigable fields can be set as columns. Use [Get fields](#api-rest-api-2-field-get) to get the list fields in Jira. A navigable field has `navigable` set to `true`.
  *
- * The parameters for this resource are expressed as HTML form data. For example, in curl:
- *
- * `curl -X PUT -d columns=summary -d columns=description https://your-domain.atlassian.net/rest/api/2/filter/10000/columns`
+ * Send the columns as a JSON request body, for example `{"columns": ["summary", "description"]}`. To remove all columns from the filter, send an empty `columns` array or omit `columns` from the request body.
  *
  * **[Permissions](#permissions) required:** Permission to access Jira, however, columns are only set for:
  *
@@ -1186,9 +1184,7 @@ export function createFiltersService(ctx: ClientContext) {
      *
      * Sets the columns for a filter. Only navigable fields can be set as columns. Use [Get fields](#api-rest-api-2-field-get) to get the list fields in Jira. A navigable field has `navigable` set to `true`.
      *
-     * The parameters for this resource are expressed as HTML form data. For example, in curl:
-     *
-     * `curl -X PUT -d columns=summary -d columns=description https://your-domain.atlassian.net/rest/api/2/filter/10000/columns`
+     * Send the columns as a JSON request body, for example `{"columns": ["summary", "description"]}`. To remove all columns from the filter, send an empty `columns` array or omit `columns` from the request body.
      *
      * **[Permissions](#permissions) required:** Permission to access Jira, however, columns are only set for:
      *

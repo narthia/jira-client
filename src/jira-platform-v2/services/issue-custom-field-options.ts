@@ -63,6 +63,7 @@ export function getCustomFieldOption(
  * @param params.fieldId - The ID of the custom field.
  * @param params.contextId - The ID of the context.
  * @param params.optionId - The ID of the option.
+ * @param params.query - Case-insensitive literal substring of the option value. Blank queries do not filter. Combined with optionId and onlyOptions before pagination; totals count matching options.
  * @param params.onlyOptions - Whether only options are returned.
  * @param params.startAt - The index of the first item to return in a page of results (page offset).
  * @param params.maxResults - The maximum number of items to return per page.
@@ -85,6 +86,8 @@ export function getOptionsForContext(
      * @format int64
      */
     optionId?: number;
+    /** Case-insensitive literal substring of the option value. Blank queries do not filter. Combined with optionId and onlyOptions before pagination; totals count matching options. */
+    query?: string;
     /**
      * Whether only options are returned.
      *
@@ -112,12 +115,12 @@ export function getOptionsForContext(
     extensions?: Record<string, unknown>;
   }
 ): Promise<PageBeanCustomFieldContextOption> {
-  const { fieldId, contextId, optionId, onlyOptions, startAt, maxResults } = params;
+  const { fieldId, contextId, optionId, query, onlyOptions, startAt, maxResults } = params;
   return ctx.request({
     method: "get",
     path: "/rest/api/2/field/{fieldId}/context/{contextId}/option",
     pathParams: { fieldId, contextId },
-    query: { optionId, onlyOptions, startAt, maxResults },
+    query: { optionId, query, onlyOptions, startAt, maxResults },
     headers: options?.headers,
     signal: options?.signal,
     extensions: options?.extensions,
@@ -427,6 +430,7 @@ export function createIssueCustomFieldOptionsService(ctx: ClientContext) {
      * @param params.fieldId - The ID of the custom field.
      * @param params.contextId - The ID of the context.
      * @param params.optionId - The ID of the option.
+     * @param params.query - Case-insensitive literal substring of the option value. Blank queries do not filter. Combined with optionId and onlyOptions before pagination; totals count matching options.
      * @param params.onlyOptions - Whether only options are returned.
      * @param params.startAt - The index of the first item to return in a page of results (page offset).
      * @param params.maxResults - The maximum number of items to return per page.
@@ -448,6 +452,8 @@ export function createIssueCustomFieldOptionsService(ctx: ClientContext) {
          * @format int64
          */
         optionId?: number;
+        /** Case-insensitive literal substring of the option value. Blank queries do not filter. Combined with optionId and onlyOptions before pagination; totals count matching options. */
+        query?: string;
         /**
          * Whether only options are returned.
          *

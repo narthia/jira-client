@@ -10,7 +10,7 @@ import type { UpdateDefaultProjectClassificationBean } from "../types/index.ts";
  *
  * This includes permitted classification levels (with status), the project's default classification level, the organization's default classification level, and the container override setting.
  *
- * **[Permissions](#permissions) required:**
+ * **[Permissions](#permissions) required:** any **one** of the following is sufficient.
  *
  *  *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
  *  *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
@@ -47,7 +47,7 @@ export function getProjectClassificationConfig(
  *
  * Returns the default data classification for a project.
  *
- * **[Permissions](#permissions) required:**
+ * **[Permissions](#permissions) required:** any **one** of the following is sufficient.
  *
  *  *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
  *  *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
@@ -84,7 +84,7 @@ export function getDefaultProjectClassification(
  *
  * Updates the default data classification level for a project.
  *
- * **[Permissions](#permissions) required:**
+ * **[Permissions](#permissions) required:** any **one** of the following is sufficient.
  *
  *  *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
  *  *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -121,7 +121,7 @@ export function updateDefaultProjectClassification(
  *
  * Remove the default data classification level for a project.
  *
- * **[Permissions](#permissions) required:**
+ * **[Permissions](#permissions) required:** any **one** of the following is sufficient.
  *
  *  *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
  *  *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -162,7 +162,7 @@ export function createProjectClassificationLevelsService(ctx: ClientContext) {
      *
      * This includes permitted classification levels (with status), the project's default classification level, the organization's default classification level, and the container override setting.
      *
-     * **[Permissions](#permissions) required:**
+     * **[Permissions](#permissions) required:** any **one** of the following is sufficient.
      *
      *  *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
      *  *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
@@ -190,7 +190,7 @@ export function createProjectClassificationLevelsService(ctx: ClientContext) {
      *
      * Returns the default data classification for a project.
      *
-     * **[Permissions](#permissions) required:**
+     * **[Permissions](#permissions) required:** any **one** of the following is sufficient.
      *
      *  *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
      *  *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
@@ -218,7 +218,7 @@ export function createProjectClassificationLevelsService(ctx: ClientContext) {
      *
      * Updates the default data classification level for a project.
      *
-     * **[Permissions](#permissions) required:**
+     * **[Permissions](#permissions) required:** any **one** of the following is sufficient.
      *
      *  *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
      *  *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -245,7 +245,7 @@ export function createProjectClassificationLevelsService(ctx: ClientContext) {
      *
      * Remove the default data classification level for a project.
      *
-     * **[Permissions](#permissions) required:**
+     * **[Permissions](#permissions) required:** any **one** of the following is sufficient.
      *
      *  *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
      *  *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).

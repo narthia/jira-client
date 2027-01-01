@@ -407,7 +407,9 @@ export function deleteBoard(
 }
 
 /**
- * Get issues for backlog
+ * Currently being removed. Get issues for backlog
+ *
+ * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get issues for backlog (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-software-1-0-board-boardid-backlog-get) (`GET /rest/software/{version}/board/{boardId}/backlog`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
  *
  * Returns all issues from the board's backlog, for the given board ID. This only includes issues that the user has permission to view. The backlog contains incomplete issues that are not assigned to any future or active sprint. Note, if the user does not have permission to view the board, no issues will be returned at all. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
  *
@@ -731,7 +733,9 @@ export function getEpics(
 }
 
 /**
- * Get issues without epic for board
+ * Currently being removed. Get issues without epic for board
+ *
+ * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get issues without epic for board (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-software-1-0-board-boardid-epic-none-issue-get) (`GET /rest/software/{version}/board/{boardId}/epic/none/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
  *
  * Returns all issues that do not belong to any epic on a board, for a given board ID. This only includes issues that the user has permission to view. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
  *
@@ -874,7 +878,9 @@ export function getIssuesWithoutEpicForBoardJsis(
 }
 
 /**
- * Get board issues for epic
+ * Currently being removed. Get board issues for epic
+ *
+ * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get board issues for epic (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-software-1-0-board-boardid-epic-epicid-issue-get) (`GET /rest/software/{version}/board/{boardId}/epic/{epicId}/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
  *
  * Returns all issues that belong to an epic on the board, for the given epic ID and the board ID. This only includes issues that the user has permission to view. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
  *
@@ -1091,7 +1097,9 @@ export function toggleFeatures(
 }
 
 /**
- * Get issues for board
+ * Currently being removed. Get issues for board
+ *
+ * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get issues for board (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-software-1-0-board-boardid-issue-get) (`GET /rest/software/{version}/board/{boardId}/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
  *
  * Returns all issues from a board, for a given board ID. This only includes issues that the user has permission to view. An issue belongs to the board if its status is mapped to the board's column. Epic issues do not belongs to the scrum boards. Note, if the user does not have permission to view the board, no issues will be returned at all. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
  *
@@ -1748,7 +1756,9 @@ export function getAllSprints(
 }
 
 /**
- * Get board issues for sprint
+ * Currently being removed. Get board issues for sprint
+ *
+ * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get board issues for sprint (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-software-1-0-board-boardid-sprint-sprintid-issue-get) (`GET /rest/software/{version}/board/{boardId}/sprint/{sprintId}/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
  *
  * Get all issues you have access to that belong to the sprint from the board. Issue returned from this resource contains additional fields like: sprint, closedSprints, flagged and epic. Issues are returned ordered by rank. JQL order has higher priority than default rank.
  *
@@ -2284,7 +2294,9 @@ export function createBoardService(ctx: ClientContext) {
     },
 
     /**
-     * Get issues for backlog
+     * Currently being removed. Get issues for backlog
+     *
+     * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get issues for backlog (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-software-1-0-board-boardid-backlog-get) (`GET /rest/software/{version}/board/{boardId}/backlog`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
      *
      * Returns all issues from the board's backlog, for the given board ID. This only includes issues that the user has permission to view. The backlog contains incomplete issues that are not assigned to any future or active sprint. Note, if the user does not have permission to view the board, no issues will be returned at all. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
      *
@@ -2550,7 +2562,9 @@ export function createBoardService(ctx: ClientContext) {
     },
 
     /**
-     * Get issues without epic for board
+     * Currently being removed. Get issues without epic for board
+     *
+     * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get issues without epic for board (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-software-1-0-board-boardid-epic-none-issue-get) (`GET /rest/software/{version}/board/{boardId}/epic/none/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
      *
      * Returns all issues that do not belong to any epic on a board, for a given board ID. This only includes issues that the user has permission to view. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
      *
@@ -2664,7 +2678,9 @@ export function createBoardService(ctx: ClientContext) {
     },
 
     /**
-     * Get board issues for epic
+     * Currently being removed. Get board issues for epic
+     *
+     * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get board issues for epic (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-software-1-0-board-boardid-epic-epicid-issue-get) (`GET /rest/software/{version}/board/{boardId}/epic/{epicId}/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
      *
      * Returns all issues that belong to an epic on the board, for the given epic ID and the board ID. This only includes issues that the user has permission to view. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
      *
@@ -2832,7 +2848,9 @@ export function createBoardService(ctx: ClientContext) {
     },
 
     /**
-     * Get issues for board
+     * Currently being removed. Get issues for board
+     *
+     * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get issues for board (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-software-1-0-board-boardid-issue-get) (`GET /rest/software/{version}/board/{boardId}/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
      *
      * Returns all issues from a board, for a given board ID. This only includes issues that the user has permission to view. An issue belongs to the board if its status is mapped to the board's column. Epic issues do not belongs to the scrum boards. Note, if the user does not have permission to view the board, no issues will be returned at all. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
      *
@@ -3344,7 +3362,9 @@ export function createBoardService(ctx: ClientContext) {
     },
 
     /**
-     * Get board issues for sprint
+     * Currently being removed. Get board issues for sprint
+     *
+     * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get board issues for sprint (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-software-1-0-board-boardid-sprint-sprintid-issue-get) (`GET /rest/software/{version}/board/{boardId}/sprint/{sprintId}/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
      *
      * Get all issues you have access to that belong to the sprint from the board. Issue returned from this resource contains additional fields like: sprint, closedSprints, flagged and epic. Issues are returned ordered by rank. JQL order has higher priority than default rank.
      *

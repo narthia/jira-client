@@ -564,6 +564,7 @@ export function getFieldAssociationSchemeItemParameters(
  * @param params.startAt - The starting index of the returned projects. Base index: 0.
  * @param params.maxResults - The maximum number of projects to return per page, maximum allowed value is 100.
  * @param params.projectId - The project Ids to filter by, if empty then all projects belonging to a field association scheme will be returned
+ * @param params.query - Filters results to projects whose name, key or id contains the query, ignoring case.
  * @returns Returns a paginated list of projects associated with the field association scheme, matching the specified filter criteria.
  */
 export function searchFieldAssociationSchemeProjects(
@@ -591,6 +592,8 @@ export function searchFieldAssociationSchemeProjects(
     maxResults?: number;
     /** The project Ids to filter by, if empty then all projects belonging to a field association scheme will be returned */
     projectId?: number[];
+    /** Filters results to projects whose name, key or id contains the query, ignoring case. */
+    query?: string;
   },
   options?: {
     headers?: Record<string, string | number | boolean>;
@@ -598,12 +601,12 @@ export function searchFieldAssociationSchemeProjects(
     extensions?: Record<string, unknown>;
   }
 ): Promise<PageBean2FieldAssociationSchemeProjectSearchResult> {
-  const { id, startAt, maxResults, projectId } = params;
+  const { id, startAt, maxResults, projectId, query } = params;
   return ctx.request({
     method: "get",
     path: "/rest/api/3/config/fieldschemes/{id}/projects",
     pathParams: { id },
-    query: { startAt, maxResults, projectId },
+    query: { startAt, maxResults, projectId, query },
     headers: options?.headers,
     signal: options?.signal,
     extensions: options?.extensions,
@@ -1029,6 +1032,7 @@ export function createFieldSchemesService(ctx: ClientContext) {
      * @param params.startAt - The starting index of the returned projects. Base index: 0.
      * @param params.maxResults - The maximum number of projects to return per page, maximum allowed value is 100.
      * @param params.projectId - The project Ids to filter by, if empty then all projects belonging to a field association scheme will be returned
+     * @param params.query - Filters results to projects whose name, key or id contains the query, ignoring case.
      * @returns Returns a paginated list of projects associated with the field association scheme, matching the specified filter criteria.
      */
     searchFieldAssociationSchemeProjects(
@@ -1055,6 +1059,8 @@ export function createFieldSchemesService(ctx: ClientContext) {
         maxResults?: number;
         /** The project Ids to filter by, if empty then all projects belonging to a field association scheme will be returned */
         projectId?: number[];
+        /** Filters results to projects whose name, key or id contains the query, ignoring case. */
+        query?: string;
       },
       options?: {
         headers?: Record<string, string | number | boolean>;

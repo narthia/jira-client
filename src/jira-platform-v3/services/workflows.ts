@@ -32,7 +32,7 @@ import type {
  *
  * Returns a workflow and related statuses for a specified workflow id and version number.
  *
- * **Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available.
+ * **Note:** Stored workflow data expires after 365 days.
  *
  * **[Permissions](#permissions) required:**
  *
@@ -65,7 +65,7 @@ export function readWorkflowFromHistory(
  *
  * Returns a list of workflow history entries for a specified workflow id.
  *
- * **Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available.
+ * **Note:** Stored workflow data expires after 365 days.
  *
  * **[Permissions](#permissions) required:**
  *
@@ -1088,9 +1088,10 @@ export function validateCreateWorkflows(
 /**
  * Get the user's default workflow editor
  *
- * Get the user's default workflow editor. This can be either the new editor or the legacy editor.
+ * Get the user's default workflow editor. The legacy workflow editor has been removed, so this always returns `NEW`.
  *
  * @returns Returned if the request is successful.
+ * @deprecated
  */
 export function getDefaultEditor(
   ctx: ClientContext,
@@ -1297,7 +1298,7 @@ export function createWorkflowsService(ctx: ClientContext) {
      *
      * Returns a workflow and related statuses for a specified workflow id and version number.
      *
-     * **Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available.
+     * **Note:** Stored workflow data expires after 365 days.
      *
      * **[Permissions](#permissions) required:**
      *
@@ -1322,7 +1323,7 @@ export function createWorkflowsService(ctx: ClientContext) {
      *
      * Returns a list of workflow history entries for a specified workflow id.
      *
-     * **Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available.
+     * **Note:** Stored workflow data expires after 365 days.
      *
      * **[Permissions](#permissions) required:**
      *
@@ -2244,9 +2245,10 @@ export function createWorkflowsService(ctx: ClientContext) {
     /**
      * Get the user's default workflow editor
      *
-     * Get the user's default workflow editor. This can be either the new editor or the legacy editor.
+     * Get the user's default workflow editor. The legacy workflow editor has been removed, so this always returns `NEW`.
      *
      * @returns Returned if the request is successful.
+     * @deprecated
      */
     getDefaultEditor(options?: {
       headers?: Record<string, string | number | boolean>;

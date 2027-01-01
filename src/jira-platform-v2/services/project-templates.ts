@@ -88,16 +88,16 @@ export function editTemplate(
  *
  * ***Note: Custom Templates are only supported for Jira Enterprise edition.***
  *
- * @param params.projectId - optional - The \{@link String\} containing the project key linked to the custom template to retrieve
- * @param params.templateKey - optional - The \{@link String\} containing the key of the custom template to retrieve
+ * @param params.projectId - optional - The project key linked to the custom template to retrieve
+ * @param params.templateKey - optional - The key of the custom template to retrieve
  * @returns 200 response
  */
 export function liveTemplate(
   ctx: ClientContext,
   params?: {
-    /** optional - The \{@link String\} containing the project key linked to the custom template to retrieve */
+    /** optional - The project key linked to the custom template to retrieve */
     projectId?: string;
-    /** optional - The \{@link String\} containing the key of the custom template to retrieve */
+    /** optional - The key of the custom template to retrieve */
     templateKey?: string;
   },
   options?: {
@@ -126,13 +126,13 @@ export function liveTemplate(
  *
  * ***Note: Custom Templates are only supported for Jira Enterprise edition.***
  *
- * @param params.templateKey - The \{@link String\} containing the key of the custom template to remove
+ * @param params.templateKey - The key of the custom template to remove
  * @returns 200 response
  */
 export function removeTemplate(
   ctx: ClientContext,
   params: {
-    /** The \{@link String\} containing the key of the custom template to remove */
+    /** The key of the custom template to remove */
     templateKey: string;
   },
   options?: {
@@ -247,15 +247,15 @@ export function createProjectTemplatesService(ctx: ClientContext) {
      *
      * ***Note: Custom Templates are only supported for Jira Enterprise edition.***
      *
-     * @param params.projectId - optional - The \{@link String\} containing the project key linked to the custom template to retrieve
-     * @param params.templateKey - optional - The \{@link String\} containing the key of the custom template to retrieve
+     * @param params.projectId - optional - The project key linked to the custom template to retrieve
+     * @param params.templateKey - optional - The key of the custom template to retrieve
      * @returns 200 response
      */
     liveTemplate(
       params?: {
-        /** optional - The \{@link String\} containing the project key linked to the custom template to retrieve */
+        /** optional - The project key linked to the custom template to retrieve */
         projectId?: string;
-        /** optional - The \{@link String\} containing the key of the custom template to retrieve */
+        /** optional - The key of the custom template to retrieve */
         templateKey?: string;
       },
       options?: {
@@ -276,12 +276,12 @@ export function createProjectTemplatesService(ctx: ClientContext) {
      *
      * ***Note: Custom Templates are only supported for Jira Enterprise edition.***
      *
-     * @param params.templateKey - The \{@link String\} containing the key of the custom template to remove
+     * @param params.templateKey - The key of the custom template to remove
      * @returns 200 response
      */
     removeTemplate(
       params: {
-        /** The \{@link String\} containing the key of the custom template to remove */
+        /** The key of the custom template to remove */
         templateKey: string;
       },
       options?: {

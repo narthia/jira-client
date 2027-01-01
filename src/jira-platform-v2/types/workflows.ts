@@ -465,6 +465,20 @@ export interface WorkflowCapabilities {
   triggerRules?: AvailableWorkflowTriggers[];
 }
 
+/** A description of the changes that a workflow update made, provided by a user. */
+export interface WorkflowChangeSummary {
+  /**
+   * The workflow version that the update was made from.
+   *
+   * @format int64
+   */
+  fromVersion?: number;
+  /** The description of the changes. */
+  summary?: string;
+  /** The timestamp when the description was last written. */
+  writtenAt?: string;
+}
+
 /** A compound workflow transition rule condition. This object returns `nodeType` as `compound`. */
 export interface WorkflowCompoundCondition {
   /** The list of workflow conditions. */
@@ -525,6 +539,8 @@ export interface WorkflowCreateValidateRequest {
 
 /** The workflow stored for the specified version. */
 export interface WorkflowDocumentDto {
+  /** The description of the changes made by the update that created this workflow version. This is omitted if no description was provided. */
+  changeSummary?: WorkflowChangeSummary;
   created?: string;
   description?: string;
   id?: string;
@@ -576,6 +592,8 @@ export interface WorkflowElementReference {
 
 /** A single entry in the WorkflowHistoryPage. */
 export interface WorkflowHistoryItemDto {
+  /** The description of the changes made by the update that created this workflow version. This is omitted if no description was provided, or if the version is an intermediate workflow state. */
+  changeSummary?: WorkflowChangeSummary;
   /** Whether the version is an intermediate workflow state, sometimes created during workflow updates. */
   isIntermediate?: boolean;
   workflowId?: string;
@@ -967,6 +985,8 @@ export interface WorkflowTrigger {
 
 /** The details of the workflows to update. */
 export interface WorkflowUpdate {
+  /** A description of the changes made by this update, shown against the new version in the workflow's history. It can't contain control characters, and a blank value is treated as not provided. */
+  changeSummary?: string | null;
   /** The mapping of old to new status ID. */
   defaultStatusMappings?: StatusMigration[];
   /** The new description for this workflow. */

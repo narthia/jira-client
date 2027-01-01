@@ -141,6 +141,7 @@ export function getAutoCompletePost(
  * @param params.fieldValue - The partial field item name entered by the user.
  * @param params.predicateName - The name of the [ CHANGED operator predicate](https://confluence.atlassian.com/x/hQORLQ#Advancedsearching-operatorsreference-CHANGEDCHANGED) for which the suggestions are generated. The valid predicate operators are *by*, *from*, and *to*.
  * @param params.predicateValue - The partial predicate item name entered by the user.
+ * @param params.maxResults - EXPERIMENTAL. A hint for the maximum number of suggestions to return for each of the field and predicate values. The value is capped at 50 and may be ignored, in which case the default of 15 is used. It is subject to change and may be removed without notice.
  * @returns Returned if the request is successful.
  */
 export function getFieldAutoCompleteForQueryString(
@@ -161,6 +162,12 @@ export function getFieldAutoCompleteForQueryString(
     predicateName?: string;
     /** The partial predicate item name entered by the user. */
     predicateValue?: string;
+    /**
+     * EXPERIMENTAL. A hint for the maximum number of suggestions to return for each of the field and predicate values. The value is capped at 50 and may be ignored, in which case the default of 15 is used. It is subject to change and may be removed without notice.
+     *
+     * @format int32
+     */
+    maxResults?: number;
   },
   options?: {
     headers?: Record<string, string | number | boolean>;
@@ -168,11 +175,11 @@ export function getFieldAutoCompleteForQueryString(
     extensions?: Record<string, unknown>;
   }
 ): Promise<AutoCompleteSuggestions> {
-  const { fieldName, fieldValue, predicateName, predicateValue } = params ?? {};
+  const { fieldName, fieldValue, predicateName, predicateValue, maxResults } = params ?? {};
   return ctx.request({
     method: "get",
     path: "/rest/api/3/jql/autocompletedata/suggestions",
-    query: { fieldName, fieldValue, predicateName, predicateValue },
+    query: { fieldName, fieldValue, predicateName, predicateValue, maxResults },
     headers: options?.headers,
     signal: options?.signal,
     extensions: options?.extensions,
@@ -398,6 +405,7 @@ export function createJqlService(ctx: ClientContext) {
      * @param params.fieldValue - The partial field item name entered by the user.
      * @param params.predicateName - The name of the [ CHANGED operator predicate](https://confluence.atlassian.com/x/hQORLQ#Advancedsearching-operatorsreference-CHANGEDCHANGED) for which the suggestions are generated. The valid predicate operators are *by*, *from*, and *to*.
      * @param params.predicateValue - The partial predicate item name entered by the user.
+     * @param params.maxResults - EXPERIMENTAL. A hint for the maximum number of suggestions to return for each of the field and predicate values. The value is capped at 50 and may be ignored, in which case the default of 15 is used. It is subject to change and may be removed without notice.
      * @returns Returned if the request is successful.
      */
     getFieldAutoCompleteForQueryString(
@@ -417,6 +425,12 @@ export function createJqlService(ctx: ClientContext) {
         predicateName?: string;
         /** The partial predicate item name entered by the user. */
         predicateValue?: string;
+        /**
+         * EXPERIMENTAL. A hint for the maximum number of suggestions to return for each of the field and predicate values. The value is capped at 50 and may be ignored, in which case the default of 15 is used. It is subject to change and may be removed without notice.
+         *
+         * @format int32
+         */
+        maxResults?: number;
       },
       options?: {
         headers?: Record<string, string | number | boolean>;

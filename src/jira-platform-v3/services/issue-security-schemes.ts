@@ -49,6 +49,8 @@ export function getIssueSecuritySchemes(
  *
  * Creates a security scheme with security scheme levels and levels' members. You can create up to 100 security scheme levels and security scheme levels' members per request.
  *
+ * For `groupCF` members, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types.
+ *
  * **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
  *
  * @returns Returned if the request is successful.
@@ -310,7 +312,7 @@ export function associateSchemesToProjects(
  * Search issue security schemes
  *
  * Returns a [paginated](#pagination) list of issue security schemes.
- * If you specify the project ID parameter, the result will contain issue security schemes and related project IDs you filter by. Use \{@link IssueSecuritySchemeResource\#searchProjectsUsingSecuritySchemes(String, String, Set, Set)\} to obtain all projects related to scheme.
+ * If you specify the project ID parameter, the result will contain issue security schemes and related project IDs you filter by. Use [Get projects using issue security schemes](#api-rest-api-3-issuesecurityschemes-project-get) to obtain all projects related to scheme.
  *
  * Only issue security schemes in the context of classic projects are returned.
  *
@@ -471,6 +473,8 @@ export function deleteSecurityScheme(
  *
  * Adds levels and levels' members to the issue security scheme. You can add up to 100 levels per request.
  *
+ * For `groupCF` members, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types.
+ *
  * **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
  *
  * @param params.schemeId - The ID of the issue security scheme.
@@ -584,6 +588,8 @@ export function removeLevel(
  *
  * Adds members to the issue security level. You can add up to 100 members per request.
  *
+ * For a `groupCF` member, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return `400 Bad Request`. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types. This validation does not remove existing members or prevent their retrieval or removal.
+ *
  * **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
  *
  * @param params.schemeId - The ID of the issue security scheme.
@@ -683,6 +689,8 @@ export function createIssueSecuritySchemesService(ctx: ClientContext) {
      * Create issue security scheme
      *
      * Creates a security scheme with security scheme levels and levels' members. You can create up to 100 security scheme levels and security scheme levels' members per request.
+     *
+     * For `groupCF` members, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types.
      *
      * **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
      *
@@ -893,7 +901,7 @@ export function createIssueSecuritySchemesService(ctx: ClientContext) {
      * Search issue security schemes
      *
      * Returns a [paginated](#pagination) list of issue security schemes.
-     * If you specify the project ID parameter, the result will contain issue security schemes and related project IDs you filter by. Use \{@link IssueSecuritySchemeResource\#searchProjectsUsingSecuritySchemes(String, String, Set, Set)\} to obtain all projects related to scheme.
+     * If you specify the project ID parameter, the result will contain issue security schemes and related project IDs you filter by. Use [Get projects using issue security schemes](#api-rest-api-3-issuesecurityschemes-project-get) to obtain all projects related to scheme.
      *
      * Only issue security schemes in the context of classic projects are returned.
      *
@@ -1017,6 +1025,8 @@ export function createIssueSecuritySchemesService(ctx: ClientContext) {
      *
      * Adds levels and levels' members to the issue security scheme. You can add up to 100 levels per request.
      *
+     * For `groupCF` members, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types.
+     *
      * **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
      *
      * @param params.schemeId - The ID of the issue security scheme.
@@ -1098,6 +1108,8 @@ export function createIssueSecuritySchemesService(ctx: ClientContext) {
      * Add issue security level members
      *
      * Adds members to the issue security level. You can add up to 100 members per request.
+     *
+     * For a `groupCF` member, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return `400 Bad Request`. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types. This validation does not remove existing members or prevent their retrieval or removal.
      *
      * **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
      *

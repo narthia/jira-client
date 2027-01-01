@@ -121,7 +121,7 @@ export function createCustomFieldContext(
 /**
  * Get custom field contexts default values
  *
- * Returns a [paginated](#pagination) list of defaults for a custom field. The results can be filtered by `contextId`, otherwise all values are returned. If no defaults are set for a context, nothing is returned.
+ * Returns a [paginated](#pagination) list of defaults for a custom field. The results can be filtered by `contextId`, otherwise all values are returned. Only the base default for each context is returned; issue-type overrides are not included. Use `GET /rest/api/3/field/{fieldId}/context/defaultValues` to retrieve those overrides. An unset base default is represented by an object containing the type and contextId without value properties.
  * The returned object depends on type of the custom field:
  *
  *  *  `CustomFieldContextDefaultValueDate` (type `datepicker`) for date fields.
@@ -283,17 +283,17 @@ export function setDefaultValues(
  *
  * Returns a paginated list of default values grouped by custom field context.
  *
- * Each returned `ContextDefaultValuesBean` has a `contextId` and a `defaultValues` list of `IssueTypeDefaultValueBean` entries - one per issue-type-scoped default value configured for the context. An entry with `"isAnyIssueType": true` represents the catch-all default that applies to every issue type covered by the context that is not covered by a more specific entry; a non-null `issueTypeId` represents a default that only applies to that issue type.
+ * Each context includes its base default with `isAnyIssueType=true`, even in a restricted context or when unset (`value: null`). Additional entries are explicitly stored issue-type overrides. Inherited defaults are not duplicated. Pagination is by context. Filtering by `issueTypeId` limits only the returned overrides; each returned context still includes its base default, even when none of its overrides match the filter.
  *
- * For contexts that have not been converted to the multiple-contexts data model, exactly one entry is returned per context with `isAnyIssueType=true`. For converted contexts, one entry is returned per configured per-issue-type default.
+ * The value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint). The response omits the picker settings `versionOrder` and `userFilter`.
  *
- * The value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint).
+ * Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.
  *
  * **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
  *
  * @param params.fieldId - The ID of the custom field, for example `customfield\_10000`.
  * @param params.contextId - The IDs of the contexts to return default values for. If omitted, default values for every context the custom field has are returned.
- * @param params.issueTypeId - The IDs of the issue types to restrict the returned per-issue-type default values to. If omitted, default values for every issue type are returned. This filter never removes the catch-all `isAnyIssueType` entry of a context.
+ * @param params.issueTypeId - The IDs of the issue types whose stored overrides are returned. If omitted, all stored overrides are returned. Each returned context includes its base default regardless of this filter.
  * @param params.startAt - The index of the first item to return in a page of results (page offset).
  * @param params.maxResults - The maximum number of items to return per page.
  * @returns Returned if the request is successful.
@@ -305,7 +305,7 @@ export function getContextDefaultValues(
     fieldId: string;
     /** The IDs of the contexts to return default values for. If omitted, default values for every context the custom field has are returned. */
     contextId?: number[];
-    /** The IDs of the issue types to restrict the returned per-issue-type default values to. If omitted, default values for every issue type are returned. This filter never removes the catch-all `isAnyIssueType` entry of a context. */
+    /** The IDs of the issue types whose stored overrides are returned. If omitted, all stored overrides are returned. Each returned context includes its base default regardless of this filter. */
     issueTypeId?: string[];
     /**
      * The index of the first item to return in a page of results (page offset).
@@ -347,15 +347,15 @@ export function getContextDefaultValues(
  *
  * Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.
  *
- * Each entry targets either one issue type through \{@code issueTypeId\}, or the catch-all configuration through \{@code isAnyIssueType=true\}. A null value removes the default for that target. Entries not included in the request are left unchanged.
+ * Each entry targets either one issue type through `issueTypeId`, or the catch-all configuration through `isAnyIssueType=true`. Null clears the base default. The value may omit `versionOrder` and `userFilter` or supply null. A non-null setting rejects the entire request with HTTP 400. Each context group requires defaultValues. In merge mode (the default), omitted defaults are preserved. In replace mode, omitted defaults are cleared and removeOverride is invalid. Each scope may appear only once. The operation defaults to `set`, which requires a value. `operation="removeOverride"` requires issueTypeId and allows the value property to be omitted or null. The contextId belongs on the context group; setting contextId inside the value object is invalid.
  *
- * @param params.fieldId - The ID of the custom field, for example \{@code customfield\_10000\}.
+ * @param params.fieldId - The ID of the custom field, for example `customfield_10000`.
  * @returns Returned if all default values were updated successfully.
  */
 export function setContextDefaultValues(
   ctx: ClientContext,
   params: CustomFieldContextDefaultValuesUpdate & {
-    /** The ID of the custom field, for example \{@code customfield\_10000\}. */
+    /** The ID of the custom field, for example `customfield_10000`. */
     fieldId: string;
   },
   options?: {
@@ -629,9 +629,9 @@ export function deleteCustomFieldContext(
  *
  * Adds issue types to a custom field context, appending the issue types to the issue types list.
  *
- * A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless \{@code isAnyIssueType\} is true. A supplied \{@code defaultValue\} applies to newly added mappings. If omitted, the default value of the first existing issue type mapping is copied. Existing mappings retain their defaults.
+ * A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless `isAnyIssueType` is true. Specific IDs and `isAnyIssueType=true` are mutually exclusive.
  *
- * If any of the issue types exists in the custom field context, the operation fails and no issue types are added.
+ * If any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting `isAnyIssueType=true` when the context already applies to all issue types also returns HTTP 400.
  *
  * This API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019)
  *
@@ -899,7 +899,7 @@ export function createIssueCustomFieldContextsService(ctx: ClientContext) {
     /**
      * Get custom field contexts default values
      *
-     * Returns a [paginated](#pagination) list of defaults for a custom field. The results can be filtered by `contextId`, otherwise all values are returned. If no defaults are set for a context, nothing is returned.
+     * Returns a [paginated](#pagination) list of defaults for a custom field. The results can be filtered by `contextId`, otherwise all values are returned. Only the base default for each context is returned; issue-type overrides are not included. Use `GET /rest/api/3/field/{fieldId}/context/defaultValues` to retrieve those overrides. An unset base default is represented by an object containing the type and contextId without value properties.
      * The returned object depends on type of the custom field:
      *
      *  *  `CustomFieldContextDefaultValueDate` (type `datepicker`) for date fields.
@@ -1041,17 +1041,17 @@ export function createIssueCustomFieldContextsService(ctx: ClientContext) {
      *
      * Returns a paginated list of default values grouped by custom field context.
      *
-     * Each returned `ContextDefaultValuesBean` has a `contextId` and a `defaultValues` list of `IssueTypeDefaultValueBean` entries - one per issue-type-scoped default value configured for the context. An entry with `"isAnyIssueType": true` represents the catch-all default that applies to every issue type covered by the context that is not covered by a more specific entry; a non-null `issueTypeId` represents a default that only applies to that issue type.
+     * Each context includes its base default with `isAnyIssueType=true`, even in a restricted context or when unset (`value: null`). Additional entries are explicitly stored issue-type overrides. Inherited defaults are not duplicated. Pagination is by context. Filtering by `issueTypeId` limits only the returned overrides; each returned context still includes its base default, even when none of its overrides match the filter.
      *
-     * For contexts that have not been converted to the multiple-contexts data model, exactly one entry is returned per context with `isAnyIssueType=true`. For converted contexts, one entry is returned per configured per-issue-type default.
+     * The value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint). The response omits the picker settings `versionOrder` and `userFilter`.
      *
-     * The value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint).
+     * Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.
      *
      * **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
      *
      * @param params.fieldId - The ID of the custom field, for example `customfield\_10000`.
      * @param params.contextId - The IDs of the contexts to return default values for. If omitted, default values for every context the custom field has are returned.
-     * @param params.issueTypeId - The IDs of the issue types to restrict the returned per-issue-type default values to. If omitted, default values for every issue type are returned. This filter never removes the catch-all `isAnyIssueType` entry of a context.
+     * @param params.issueTypeId - The IDs of the issue types whose stored overrides are returned. If omitted, all stored overrides are returned. Each returned context includes its base default regardless of this filter.
      * @param params.startAt - The index of the first item to return in a page of results (page offset).
      * @param params.maxResults - The maximum number of items to return per page.
      * @returns Returned if the request is successful.
@@ -1062,7 +1062,7 @@ export function createIssueCustomFieldContextsService(ctx: ClientContext) {
         fieldId: string;
         /** The IDs of the contexts to return default values for. If omitted, default values for every context the custom field has are returned. */
         contextId?: number[];
-        /** The IDs of the issue types to restrict the returned per-issue-type default values to. If omitted, default values for every issue type are returned. This filter never removes the catch-all `isAnyIssueType` entry of a context. */
+        /** The IDs of the issue types whose stored overrides are returned. If omitted, all stored overrides are returned. Each returned context includes its base default regardless of this filter. */
         issueTypeId?: string[];
         /**
          * The index of the first item to return in a page of results (page offset).
@@ -1095,14 +1095,14 @@ export function createIssueCustomFieldContextsService(ctx: ClientContext) {
      *
      * Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.
      *
-     * Each entry targets either one issue type through \{@code issueTypeId\}, or the catch-all configuration through \{@code isAnyIssueType=true\}. A null value removes the default for that target. Entries not included in the request are left unchanged.
+     * Each entry targets either one issue type through `issueTypeId`, or the catch-all configuration through `isAnyIssueType=true`. Null clears the base default. The value may omit `versionOrder` and `userFilter` or supply null. A non-null setting rejects the entire request with HTTP 400. Each context group requires defaultValues. In merge mode (the default), omitted defaults are preserved. In replace mode, omitted defaults are cleared and removeOverride is invalid. Each scope may appear only once. The operation defaults to `set`, which requires a value. `operation="removeOverride"` requires issueTypeId and allows the value property to be omitted or null. The contextId belongs on the context group; setting contextId inside the value object is invalid.
      *
-     * @param params.fieldId - The ID of the custom field, for example \{@code customfield\_10000\}.
+     * @param params.fieldId - The ID of the custom field, for example `customfield_10000`.
      * @returns Returned if all default values were updated successfully.
      */
     setContextDefaultValues(
       params: CustomFieldContextDefaultValuesUpdate & {
-        /** The ID of the custom field, for example \{@code customfield\_10000\}. */
+        /** The ID of the custom field, for example `customfield_10000`. */
         fieldId: string;
       },
       options?: {
@@ -1317,9 +1317,9 @@ export function createIssueCustomFieldContextsService(ctx: ClientContext) {
      *
      * Adds issue types to a custom field context, appending the issue types to the issue types list.
      *
-     * A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless \{@code isAnyIssueType\} is true. A supplied \{@code defaultValue\} applies to newly added mappings. If omitted, the default value of the first existing issue type mapping is copied. Existing mappings retain their defaults.
+     * A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless `isAnyIssueType` is true. Specific IDs and `isAnyIssueType=true` are mutually exclusive.
      *
-     * If any of the issue types exists in the custom field context, the operation fails and no issue types are added.
+     * If any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting `isAnyIssueType=true` when the context already applies to all issue types also returns HTTP 400.
      *
      * This API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019)
      *

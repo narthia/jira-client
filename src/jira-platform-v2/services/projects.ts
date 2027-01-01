@@ -186,8 +186,9 @@ export function getRecent(
  * @param params.action - Filter results by projects for which the user can: *  `view` the project, meaning that they have one of the following permissions: *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project. *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project. *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). *  `browse` the project, meaning that they have the *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project. *  `edit` the project, meaning that they have one of the following permissions: *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project. *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). *  `create` the project, meaning that they have the *Create issues* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project in which the issue is created.
  * @param params.expand - Use [expand](#expansion) to include additional information in the response. This parameter accepts a comma-separated list. Expanded options include: *  `description` Returns the project description. *  `projectKeys` Returns all project keys associated with a project. *  `lead` Returns information about the project lead. *  `issueTypes` Returns all issue types associated with the project. *  `url` Returns the URL associated with the project. *  `insight` EXPERIMENTAL. Returns the insight details of total issue count and last issue update time for the project.
  * @param params.status - EXPERIMENTAL. Filter results by project status: *  `live` Search live projects. *  `archived` Search archived projects. *  `deleted` Search deleted projects, those in the recycle bin.
- * @param params.properties - EXPERIMENTAL. A list of project properties to return for the project. This parameter accepts a comma-separated list.
- * @param params.propertyQuery - EXPERIMENTAL. A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`.
+ * @param params.properties - A list of project properties to return for the project. This parameter accepts a comma-separated list.
+ * @param params.propertyQuery - A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`.
+ * @param params.nullsLast - EXPERIMENTAL. When true, projects without an issue update are sorted last when ordering by `lastIssueUpdatedTime`, in either direction. Ignored for other `orderBy` fields. Requires `expand=insight`, otherwise no project has issue update data to sort by.
  * @returns Returned if the request is successful.
  */
 export function searchProjects(
@@ -297,10 +298,16 @@ export function searchProjects(
      *  *  `deleted` Search deleted projects, those in the recycle bin.
      */
     status?: ("live" | "archived" | "deleted")[];
-    /** EXPERIMENTAL. A list of project properties to return for the project. This parameter accepts a comma-separated list. */
+    /** A list of project properties to return for the project. This parameter accepts a comma-separated list. */
     properties?: StringList[];
-    /** EXPERIMENTAL. A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`. */
+    /** A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`. */
     propertyQuery?: string;
+    /**
+     * EXPERIMENTAL. When true, projects without an issue update are sorted last when ordering by `lastIssueUpdatedTime`, in either direction. Ignored for other `orderBy` fields. Requires `expand=insight`, otherwise no project has issue update data to sort by.
+     *
+     * @default false
+     */
+    nullsLast?: boolean;
   },
   options?: {
     headers?: Record<string, string | number | boolean>;
@@ -322,6 +329,7 @@ export function searchProjects(
     status,
     properties,
     propertyQuery,
+    nullsLast,
   } = params ?? {};
   return ctx.request({
     method: "get",
@@ -340,6 +348,7 @@ export function searchProjects(
       status,
       properties,
       propertyQuery,
+      nullsLast,
     },
     headers: options?.headers,
     signal: options?.signal,
@@ -883,8 +892,9 @@ export function createProjectsService(ctx: ClientContext) {
      * @param params.action - Filter results by projects for which the user can: *  `view` the project, meaning that they have one of the following permissions: *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project. *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project. *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). *  `browse` the project, meaning that they have the *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project. *  `edit` the project, meaning that they have one of the following permissions: *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project. *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). *  `create` the project, meaning that they have the *Create issues* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project in which the issue is created.
      * @param params.expand - Use [expand](#expansion) to include additional information in the response. This parameter accepts a comma-separated list. Expanded options include: *  `description` Returns the project description. *  `projectKeys` Returns all project keys associated with a project. *  `lead` Returns information about the project lead. *  `issueTypes` Returns all issue types associated with the project. *  `url` Returns the URL associated with the project. *  `insight` EXPERIMENTAL. Returns the insight details of total issue count and last issue update time for the project.
      * @param params.status - EXPERIMENTAL. Filter results by project status: *  `live` Search live projects. *  `archived` Search archived projects. *  `deleted` Search deleted projects, those in the recycle bin.
-     * @param params.properties - EXPERIMENTAL. A list of project properties to return for the project. This parameter accepts a comma-separated list.
-     * @param params.propertyQuery - EXPERIMENTAL. A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`.
+     * @param params.properties - A list of project properties to return for the project. This parameter accepts a comma-separated list.
+     * @param params.propertyQuery - A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`.
+     * @param params.nullsLast - EXPERIMENTAL. When true, projects without an issue update are sorted last when ordering by `lastIssueUpdatedTime`, in either direction. Ignored for other `orderBy` fields. Requires `expand=insight`, otherwise no project has issue update data to sort by.
      * @returns Returned if the request is successful.
      */
     searchProjects(
@@ -993,10 +1003,16 @@ export function createProjectsService(ctx: ClientContext) {
          *  *  `deleted` Search deleted projects, those in the recycle bin.
          */
         status?: ("live" | "archived" | "deleted")[];
-        /** EXPERIMENTAL. A list of project properties to return for the project. This parameter accepts a comma-separated list. */
+        /** A list of project properties to return for the project. This parameter accepts a comma-separated list. */
         properties?: StringList[];
-        /** EXPERIMENTAL. A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`. */
+        /** A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`. */
         propertyQuery?: string;
+        /**
+         * EXPERIMENTAL. When true, projects without an issue update are sorted last when ordering by `lastIssueUpdatedTime`, in either direction. Ignored for other `orderBy` fields. Requires `expand=insight`, otherwise no project has issue update data to sort by.
+         *
+         * @default false
+         */
+        nullsLast?: boolean;
       },
       options?: {
         headers?: Record<string, string | number | boolean>;

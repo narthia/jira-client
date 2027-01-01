@@ -28,7 +28,6 @@ import type {
  * @param params.keys - The transition rule class keys, as defined in the Connect or the Forge app descriptor, of the transition rules to return.
  * @param params.workflowNames - The list of workflow names to filter by.
  * @param params.withTags - The list of `tags` to filter by.
- * @param params.draft - **Deprecated:** Whether draft or published workflows are returned. If not provided, both workflow types are returned. The 'draft' parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
  * @param params.expand - Use [expand](#expansion) to include additional information in the response. This parameter accepts `transition`, which, for each rule, returns information about the transition the rule is assigned to.
  * @returns Returned if the request is successful.
  */
@@ -57,8 +56,6 @@ export function getWorkflowTransitionRuleConfigurations(
     workflowNames?: string[];
     /** The list of `tags` to filter by. */
     withTags?: string[];
-    /** **Deprecated:** Whether draft or published workflows are returned. If not provided, both workflow types are returned. The 'draft' parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147). */
-    draft?: boolean;
     /** Use [expand](#expansion) to include additional information in the response. This parameter accepts `transition`, which, for each rule, returns information about the transition the rule is assigned to. */
     expand?: string;
   },
@@ -68,11 +65,11 @@ export function getWorkflowTransitionRuleConfigurations(
     extensions?: Record<string, unknown>;
   }
 ): Promise<PageBeanWorkflowTransitionRules> {
-  const { startAt, maxResults, types, keys, workflowNames, withTags, draft, expand } = params;
+  const { startAt, maxResults, types, keys, workflowNames, withTags, expand } = params;
   return ctx.request({
     method: "get",
     path: "/rest/api/2/workflow/rule/config",
-    query: { startAt, maxResults, types, keys, workflowNames, withTags, draft, expand },
+    query: { startAt, maxResults, types, keys, workflowNames, withTags, expand },
     headers: options?.headers,
     signal: options?.signal,
     extensions: options?.extensions,
@@ -96,8 +93,6 @@ export function getWorkflowTransitionRuleConfigurations(
  *  *  Add a `tag`. Use this to filter rules in the [Get workflow transition rule configurations](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-workflow-transition-rules/#api-rest-api-3-workflow-rule-config-get).
  *
  * Rules are enabled if the `disabled` parameter is not provided.
- *
- * **Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
  *
  * **[Permissions](#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) apps can use this operation.
  *
@@ -132,8 +127,6 @@ export function updateWorkflowTransitionRuleConfigurations(
  *  *  [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/)
  *
  * Only rules created by the calling Connect app can be deleted.
- *
- * **Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
  *
  * **[Permissions](#permissions) required:** Only Connect apps can use this operation.
  *
@@ -181,7 +174,6 @@ export function createWorkflowTransitionRulesService(ctx: ClientContext) {
      * @param params.keys - The transition rule class keys, as defined in the Connect or the Forge app descriptor, of the transition rules to return.
      * @param params.workflowNames - The list of workflow names to filter by.
      * @param params.withTags - The list of `tags` to filter by.
-     * @param params.draft - **Deprecated:** Whether draft or published workflows are returned. If not provided, both workflow types are returned. The 'draft' parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
      * @param params.expand - Use [expand](#expansion) to include additional information in the response. This parameter accepts `transition`, which, for each rule, returns information about the transition the rule is assigned to.
      * @returns Returned if the request is successful.
      */
@@ -209,8 +201,6 @@ export function createWorkflowTransitionRulesService(ctx: ClientContext) {
         workflowNames?: string[];
         /** The list of `tags` to filter by. */
         withTags?: string[];
-        /** **Deprecated:** Whether draft or published workflows are returned. If not provided, both workflow types are returned. The 'draft' parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147). */
-        draft?: boolean;
         /** Use [expand](#expansion) to include additional information in the response. This parameter accepts `transition`, which, for each rule, returns information about the transition the rule is assigned to. */
         expand?: string;
       },
@@ -241,8 +231,6 @@ export function createWorkflowTransitionRulesService(ctx: ClientContext) {
      *
      * Rules are enabled if the `disabled` parameter is not provided.
      *
-     * **Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
-     *
      * **[Permissions](#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) apps can use this operation.
      *
      * @returns Returned if the request is successful.
@@ -268,8 +256,6 @@ export function createWorkflowTransitionRulesService(ctx: ClientContext) {
      *  *  [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/)
      *
      * Only rules created by the calling Connect app can be deleted.
-     *
-     * **Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
      *
      * **[Permissions](#permissions) required:** Only Connect apps can use this operation.
      *

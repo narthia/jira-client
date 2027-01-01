@@ -16,7 +16,7 @@ import type {
  *
  * Returns a paginated summary of all known policies, including their names, descriptions, and which projects each policy is assigned to.
  *
- * When \{@code tanuki-358-cursor-policy-listing\} is enabled, omit cursor for the first page and pass the returned \{@code nextPageCursor\} for subsequent pages. The legacy \{@code startAt\} and \{@code total\} fields are null because an offset and total are not available in cursor mode. When disabled, the offset contract is unchanged.
+ * Omit cursor for the first page and pass the returned `nextPageCursor` for subsequent pages. The legacy `startAt` and `total` fields are null because an offset and total are not available in cursor mode.
  *
  * @param params.startAt - legacy 0-based offset (default 0); only 0 is accepted in cursor mode
  * @param params.maxResults - the maximum number of items to return per page (default 50; cursor max 50)
@@ -274,7 +274,7 @@ export function createPoliciesService(ctx: ClientContext) {
      *
      * Returns a paginated summary of all known policies, including their names, descriptions, and which projects each policy is assigned to.
      *
-     * When \{@code tanuki-358-cursor-policy-listing\} is enabled, omit cursor for the first page and pass the returned \{@code nextPageCursor\} for subsequent pages. The legacy \{@code startAt\} and \{@code total\} fields are null because an offset and total are not available in cursor mode. When disabled, the offset contract is unchanged.
+     * Omit cursor for the first page and pass the returned `nextPageCursor` for subsequent pages. The legacy `startAt` and `total` fields are null because an offset and total are not available in cursor mode.
      *
      * @param params.startAt - legacy 0-based offset (default 0); only 0 is accepted in cursor mode
      * @param params.maxResults - the maximum number of items to return per page (default 50; cursor max 50)

@@ -4,7 +4,9 @@ import type { ClientContext } from "../../client/index.ts";
 import type { MoveIssuesToBacklogBody, SoftwareIssueResults } from "../types/index.ts";
 
 /**
- * Get issues without epic
+ * Currently being removed. Get issues without epic
+ *
+ * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get issues without epic (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-epic/#api-rest-software-1-0-epic-none-issue-get) (`GET /rest/software/{version}/epic/none/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
  *
  * Returns all issues that do not belong to any epic. This only includes issues that the user has permission to view. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank. **Note:** If you are querying a next-gen project, do not use this operation. Instead, search for issues that don't belong to an epic by using the [Search for issues using JQL](https://developer.atlassian.com/cloud/jira/platform/rest/v2/#api-rest-api-2-search-get) operation in the Jira platform REST API. Build your JQL query using the `parent is empty` clause. For more information on the `parent` JQL field, see [Advanced searching](https://confluence.atlassian.com/x/dAiiLQ#Advancedsearching-fieldsreference-Parent).
  *
@@ -231,7 +233,9 @@ export function partiallyUpdateEpic(
 }
 
 /**
- * Get issues for epic
+ * Currently being removed. Get issues for epic
+ *
+ * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get issues for epic (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-epic/#api-rest-software-1-0-epic-epicidorkey-issue-get) (`GET /rest/software/{version}/epic/{epicIdOrKey}/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
  *
  * Returns all issues that belong to the epic, for the given epic ID. This only includes issues that the user has permission to view. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank. **Note:** If you are querying a next-gen project, do not use this operation. Instead, search for issues that belong to an epic by using the [Search for issues using JQL](https://developer.atlassian.com/cloud/jira/platform/rest/v2/#api-rest-api-2-search-get) operation in the Jira platform REST API. Build your JQL query using the `parent` clause. For more information on the `parent` JQL field, see [Advanced searching](https://confluence.atlassian.com/x/dAiiLQ#Advancedsearching-fieldsreference-Parent).
  *
@@ -444,7 +448,9 @@ export function rankEpics(
 export function createEpicService(ctx: ClientContext) {
   return {
     /**
-     * Get issues without epic
+     * Currently being removed. Get issues without epic
+     *
+     * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get issues without epic (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-epic/#api-rest-software-1-0-epic-none-issue-get) (`GET /rest/software/{version}/epic/none/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
      *
      * Returns all issues that do not belong to any epic. This only includes issues that the user has permission to view. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank. **Note:** If you are querying a next-gen project, do not use this operation. Instead, search for issues that don't belong to an epic by using the [Search for issues using JQL](https://developer.atlassian.com/cloud/jira/platform/rest/v2/#api-rest-api-2-search-get) operation in the Jira platform REST API. Build your JQL query using the `parent is empty` clause. For more information on the `parent` JQL field, see [Advanced searching](https://confluence.atlassian.com/x/dAiiLQ#Advancedsearching-fieldsreference-Parent).
      *
@@ -624,7 +630,9 @@ export function createEpicService(ctx: ClientContext) {
     },
 
     /**
-     * Get issues for epic
+     * Currently being removed. Get issues for epic
+     *
+     * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get issues for epic (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-epic/#api-rest-software-1-0-epic-epicidorkey-issue-get) (`GET /rest/software/{version}/epic/{epicIdOrKey}/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
      *
      * Returns all issues that belong to the epic, for the given epic ID. This only includes issues that the user has permission to view. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank. **Note:** If you are querying a next-gen project, do not use this operation. Instead, search for issues that belong to an epic by using the [Search for issues using JQL](https://developer.atlassian.com/cloud/jira/platform/rest/v2/#api-rest-api-2-search-get) operation in the Jira platform REST API. Build your JQL query using the `parent` clause. For more information on the `parent` JQL field, see [Advanced searching](https://confluence.atlassian.com/x/dAiiLQ#Advancedsearching-fieldsreference-Parent).
      *

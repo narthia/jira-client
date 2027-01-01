@@ -202,7 +202,9 @@ export function deleteSprint(
 }
 
 /**
- * Get issues for sprint
+ * Currently being removed. Get issues for sprint
+ *
+ * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get issues for sprint (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-sprint/#api-rest-software-1-0-sprint-sprintid-issue-get) (`GET /rest/software/{version}/sprint/{sprintId}/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
  *
  * Returns all issues in a sprint, for a given sprint ID. This only includes issues that the user has permission to view. By default, the returned issues are ordered by rank.
  *
@@ -711,7 +713,9 @@ export function createSprintService(ctx: ClientContext) {
     },
 
     /**
-     * Get issues for sprint
+     * Currently being removed. Get issues for sprint
+     *
+     * **This operation is currently being removed.** It was deprecated in [CHANGE-3193](https://developer.atlassian.com/changelog/#CHANGE-3193) and stops working from 30 January 2027. Use [Get issues for sprint (enhanced)](https://developer.atlassian.com/cloud/jira/software/rest/api-group-sprint/#api-rest-software-1-0-sprint-sprintid-issue-get) (`GET /rest/software/{version}/sprint/{sprintId}/issue`) instead. The replacement uses token-based pagination (`nextPageToken`) rather than offset-based pagination (`startAt`).
      *
      * Returns all issues in a sprint, for a given sprint ID. This only includes issues that the user has permission to view. By default, the returned issues are ordered by rank.
      *

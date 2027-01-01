@@ -2,6 +2,9 @@
 
 import type { ClientContext } from "../../client/index.ts";
 import type {
+  AgentSessionRepositories,
+  AgentSessionSearchRequest,
+  AgentSessionSearchResponse,
   BulkAgentSessionsResponse,
   BulkStartAgentSessionsBatchRequest,
   BulkStartUniformAgentSessionsRequest,
@@ -71,7 +74,83 @@ export function startUniform(
   });
 }
 
-/** Use the APIs to invoke agents in bulk for multiple issues. Bulk invocation responses report session-start outcomes; the agent's work continues asynchronously. */
+/**
+ * Search agent sessions on work items
+ *
+ * Lists public summaries of the supported agent sessions on between 1 and 20 work items. Each work item is authorized and paged independently: pass a work item's nextCursor as its cursor to read its next page. A page can be empty and still return a nextCursor. A work item that is missing or not visible returns JIRA\_WORK\_ITEM\_NOT\_VISIBLE without affecting the other work items. Summaries contain no conversation content.
+ *
+ * **[Permissions](#permissions) required:** for each work item,
+ *
+ *  *  Browse [project permission](https://support.atlassian.com/jira-cloud-administration/docs/manage-project-permissions/) in the project that contains the work item.
+ *  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the work item.
+ *
+ * @returns Returned if the request is valid, including when some work items return an error.
+ */
+export function searchAgentSessions(
+  ctx: ClientContext,
+  params: AgentSessionSearchRequest,
+  options?: {
+    headers?: Record<string, string | number | boolean>;
+    signal?: AbortSignal;
+    extensions?: Record<string, unknown>;
+  }
+): Promise<AgentSessionSearchResponse> {
+  return ctx.request({
+    method: "post",
+    path: "/rest/api/3/agents/sessions/search",
+    headers: options?.headers,
+    body: params,
+    signal: options?.signal,
+    extensions: options?.extensions,
+  });
+}
+
+/**
+ * Get agent session repositories
+ *
+ * Returns verified repository choices or selection validation for the current repository question on one agent session. Use the conversation ID returned when the session was started or listed. Every read checks access to the work item, that the session is associated with this work item, that the agent is supported, that you started it, and that a supported repository action is currently pending.
+ *
+ * **[Permissions](#permissions) required:**
+ *
+ *  *  Browse [project permission](https://support.atlassian.com/jira-cloud-administration/docs/manage-project-permissions/) in the project that contains the work item.
+ *  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the work item.
+ *  *  You started the agent session.
+ *
+ * With no query parameters, Jira resolves verified repositories suggested by the current action and preserves their order. It does not enumerate the site catalog. Pass `repositorySearch` to find connected repositories by name among those the question accepts and that you can currently read. Before answering, pass the chosen stable ID as `selectedRepositoryId` together with its canonical name as `repositorySearch`.
+ *
+ * @param params.repositorySearch - a repository name, such as `octo-org/payments-api`, to find among the connected repositories you can read. At most 200 characters.
+ * @param params.selectedRepositoryId - the stable ID of a repository returned by a search, to validate before answering. Requires `repositorySearch` with the selected repository's name as a lookup hint.
+ * @returns Returned if the request is successful.
+ */
+export function getRepositories(
+  ctx: ClientContext,
+  params: {
+    issueIdOrKey: string;
+    conversationId: string;
+    /** a repository name, such as `octo-org/payments-api`, to find among the connected repositories you can read. At most 200 characters. */
+    repositorySearch?: string;
+    /** the stable ID of a repository returned by a search, to validate before answering. Requires `repositorySearch` with the selected repository's name as a lookup hint. */
+    selectedRepositoryId?: string;
+  },
+  options?: {
+    headers?: Record<string, string | number | boolean>;
+    signal?: AbortSignal;
+    extensions?: Record<string, unknown>;
+  }
+): Promise<AgentSessionRepositories> {
+  const { issueIdOrKey, conversationId, repositorySearch, selectedRepositoryId } = params;
+  return ctx.request({
+    method: "get",
+    path: "/rest/api/3/issue/{issueIdOrKey}/agents/sessions/{conversationId}/repositories",
+    pathParams: { issueIdOrKey, conversationId },
+    query: { repositorySearch, selectedRepositoryId },
+    headers: options?.headers,
+    signal: options?.signal,
+    extensions: options?.extensions,
+  });
+}
+
+/** Use the APIs to invoke agents in bulk for multiple issues, and to list the agent sessions on issues. Bulk invocation responses report session-start outcomes; the agent's work continues asynchronously. */
 export function createAgentsService(ctx: ClientContext) {
   return {
     /**
@@ -120,6 +199,64 @@ export function createAgentsService(ctx: ClientContext) {
       }
     ): Promise<BulkAgentSessionsResponse> {
       return startUniform(ctx, params, options);
+    },
+
+    /**
+     * Search agent sessions on work items
+     *
+     * Lists public summaries of the supported agent sessions on between 1 and 20 work items. Each work item is authorized and paged independently: pass a work item's nextCursor as its cursor to read its next page. A page can be empty and still return a nextCursor. A work item that is missing or not visible returns JIRA\_WORK\_ITEM\_NOT\_VISIBLE without affecting the other work items. Summaries contain no conversation content.
+     *
+     * **[Permissions](#permissions) required:** for each work item,
+     *
+     *  *  Browse [project permission](https://support.atlassian.com/jira-cloud-administration/docs/manage-project-permissions/) in the project that contains the work item.
+     *  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the work item.
+     *
+     * @returns Returned if the request is valid, including when some work items return an error.
+     */
+    searchAgentSessions(
+      params: AgentSessionSearchRequest,
+      options?: {
+        headers?: Record<string, string | number | boolean>;
+        signal?: AbortSignal;
+        extensions?: Record<string, unknown>;
+      }
+    ): Promise<AgentSessionSearchResponse> {
+      return searchAgentSessions(ctx, params, options);
+    },
+
+    /**
+     * Get agent session repositories
+     *
+     * Returns verified repository choices or selection validation for the current repository question on one agent session. Use the conversation ID returned when the session was started or listed. Every read checks access to the work item, that the session is associated with this work item, that the agent is supported, that you started it, and that a supported repository action is currently pending.
+     *
+     * **[Permissions](#permissions) required:**
+     *
+     *  *  Browse [project permission](https://support.atlassian.com/jira-cloud-administration/docs/manage-project-permissions/) in the project that contains the work item.
+     *  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the work item.
+     *  *  You started the agent session.
+     *
+     * With no query parameters, Jira resolves verified repositories suggested by the current action and preserves their order. It does not enumerate the site catalog. Pass `repositorySearch` to find connected repositories by name among those the question accepts and that you can currently read. Before answering, pass the chosen stable ID as `selectedRepositoryId` together with its canonical name as `repositorySearch`.
+     *
+     * @param params.repositorySearch - a repository name, such as `octo-org/payments-api`, to find among the connected repositories you can read. At most 200 characters.
+     * @param params.selectedRepositoryId - the stable ID of a repository returned by a search, to validate before answering. Requires `repositorySearch` with the selected repository's name as a lookup hint.
+     * @returns Returned if the request is successful.
+     */
+    getRepositories(
+      params: {
+        issueIdOrKey: string;
+        conversationId: string;
+        /** a repository name, such as `octo-org/payments-api`, to find among the connected repositories you can read. At most 200 characters. */
+        repositorySearch?: string;
+        /** the stable ID of a repository returned by a search, to validate before answering. Requires `repositorySearch` with the selected repository's name as a lookup hint. */
+        selectedRepositoryId?: string;
+      },
+      options?: {
+        headers?: Record<string, string | number | boolean>;
+        signal?: AbortSignal;
+        extensions?: Record<string, unknown>;
+      }
+    ): Promise<AgentSessionRepositories> {
+      return getRepositories(ctx, params, options);
     },
   };
 }

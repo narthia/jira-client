@@ -6,6 +6,8 @@ import type { AuditRecords } from "../types/index.ts";
 /**
  * Get audit records
  *
+ * **Deprecated:** The Jira Audit Records API is deprecated. Use the [Workspace Events API](https://developer.atlassian.com/cloud/admin/audit-log/rest/intro/) for new integrations and migrate existing integrations to it. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3711) for details. Deprecation does not mean immediate removal; no removal date has been announced.
+ *
  * Returns a list of audit records. The list can be filtered to include items:
  *
  *  *  where each item in `filter` has at least one match in any of these fields:
@@ -32,6 +34,7 @@ import type { AuditRecords } from "../types/index.ts";
  * @param params.from - The date and time on or after which returned audit records must have been created. If `to` is provided `from` must be before `to` or no audit records are returned.
  * @param params.to - The date and time on or before which returned audit results must have been created. If `from` is provided `to` must be after `from` or no audit records are returned.
  * @returns Returned if the request is successful.
+ * @deprecated
  */
 export function getAuditRecords(
   ctx: ClientContext,
@@ -80,6 +83,8 @@ export function createAuditRecordsService(ctx: ClientContext) {
     /**
      * Get audit records
      *
+     * **Deprecated:** The Jira Audit Records API is deprecated. Use the [Workspace Events API](https://developer.atlassian.com/cloud/admin/audit-log/rest/intro/) for new integrations and migrate existing integrations to it. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3711) for details. Deprecation does not mean immediate removal; no removal date has been announced.
+     *
      * Returns a list of audit records. The list can be filtered to include items:
      *
      *  *  where each item in `filter` has at least one match in any of these fields:
@@ -106,6 +111,7 @@ export function createAuditRecordsService(ctx: ClientContext) {
      * @param params.from - The date and time on or after which returned audit records must have been created. If `to` is provided `from` must be before `to` or no audit records are returned.
      * @param params.to - The date and time on or before which returned audit results must have been created. If `from` is provided `to` must be after `from` or no audit records are returned.
      * @returns Returned if the request is successful.
+     * @deprecated
      */
     getAuditRecords(
       params?: {

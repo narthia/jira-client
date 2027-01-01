@@ -106,6 +106,7 @@ export function getEvents(
  * **[Permissions](#permissions) required:** *Browse projects* and *Create issues* [project permissions](https://confluence.atlassian.com/x/yodKLg) for the project in which the issue or subtask is created.
  *
  * @param params.updateHistory - Whether the project in which the issue is created is added to the user's **Recently viewed** project list, as shown under **Projects** in Jira. When provided, the issue type and request type are added to the user's history for a project. These values are then used to provide defaults on the issue create screen.
+ * @param params.preferFieldAssociatedErrors - EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn't part of the contract and can change without notice.
  * @returns Returned if the request is successful.
  */
 export function createIssue(
@@ -117,6 +118,14 @@ export function createIssue(
      * @default false
      */
     updateHistory?: boolean;
+    /**
+     * EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn't part of the contract and can change without notice.
+     *
+     * @default false
+     */
+    preferFieldAssociatedErrors?: boolean;
+    /** @default true */
+    notifyUsers?: boolean;
   },
   options?: {
     headers?: Record<string, string | number | boolean>;
@@ -124,11 +133,11 @@ export function createIssue(
     extensions?: Record<string, unknown>;
   }
 ): Promise<CreatedIssue> {
-  const { updateHistory, ...body } = params;
+  const { updateHistory, preferFieldAssociatedErrors, notifyUsers, ...body } = params;
   return ctx.request({
     method: "post",
     path: "/rest/api/2/issue",
-    query: { updateHistory },
+    query: { updateHistory, preferFieldAssociatedErrors, notifyUsers },
     headers: options?.headers,
     body: body,
     signal: options?.signal,
@@ -145,6 +154,8 @@ export function createIssue(
  *
  *  *  you can't archive subtasks directly, only through their parent issues
  *  *  you can only archive issues from software, service management, and business projects
+ *
+ * To check whether an issue is archived, and who archived it, use the `softArchived` field returned by [Get issue](#api-rest-api-2-issue-issueidorkey-get) and [Bulk fetch issues](#api-rest-api-2-issue-bulkfetch-post).
  *
  * **[Permissions](#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
  *
@@ -184,6 +195,8 @@ export function archiveIssues(
  *
  *  *  you can't archive subtasks directly, only through their parent issues
  *  *  you can only archive issues from software, service management, and business projects
+ *
+ * To check whether an issue is archived, and who archived it, use the `softArchived` field returned by [Get issue](#api-rest-api-2-issue-issueidorkey-get) and [Bulk fetch issues](#api-rest-api-2-issue-bulkfetch-post).
  *
  * **[Permissions](#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
  *
@@ -232,18 +245,23 @@ export function archiveIssuesAsync(
  */
 export function createIssues(
   ctx: ClientContext,
-  params: IssuesUpdateBean,
+  params: IssuesUpdateBean & {
+    /** @default true */
+    notifyUsers?: boolean;
+  },
   options?: {
     headers?: Record<string, string | number | boolean>;
     signal?: AbortSignal;
     extensions?: Record<string, unknown>;
   }
 ): Promise<CreatedIssues> {
+  const { notifyUsers, ...body } = params;
   return ctx.request({
     method: "post",
     path: "/rest/api/2/issue/bulk",
+    query: { notifyUsers },
     headers: options?.headers,
-    body: params,
+    body: body,
     signal: options?.signal,
     extensions: options?.extensions,
   });
@@ -559,6 +577,8 @@ export function getIssueLimitReport(
  *  *  you can't unarchive subtasks directly, only through their parent issues
  *  *  you can only unarchive issues from software, service management, and business projects
  *
+ * To check whether an issue is archived, and who archived it, use the `softArchived` field returned by [Get issue](#api-rest-api-2-issue-issueidorkey-get) and [Bulk fetch issues](#api-rest-api-2-issue-bulkfetch-post).
+ *
  * **[Permissions](#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
  *
  * **License required:** Premium or Enterprise
@@ -817,6 +837,8 @@ export function deleteIssue(
      * @default "false"
      */
     deleteSubtasks?: "true" | "false";
+    /** @default true */
+    notifyUsers?: boolean;
   },
   options?: {
     headers?: Record<string, string | number | boolean>;
@@ -824,12 +846,12 @@ export function deleteIssue(
     extensions?: Record<string, unknown>;
   }
 ): Promise<void> {
-  const { issueIdOrKey, deleteSubtasks } = params;
+  const { issueIdOrKey, deleteSubtasks, notifyUsers } = params;
   return ctx.request({
     method: "delete",
     path: "/rest/api/2/issue/{issueIdOrKey}",
     pathParams: { issueIdOrKey },
-    query: { deleteSubtasks },
+    query: { deleteSubtasks, notifyUsers },
     headers: options?.headers,
     responseType: "void",
     signal: options?.signal,
@@ -862,6 +884,8 @@ export function assignIssue(
   params: User & {
     /** The ID or key of the issue to be assigned. */
     issueIdOrKey: string;
+    /** @default true */
+    notifyUsers?: boolean;
   },
   options?: {
     headers?: Record<string, string | number | boolean>;
@@ -869,11 +893,12 @@ export function assignIssue(
     extensions?: Record<string, unknown>;
   }
 ): Promise<unknown> {
-  const { issueIdOrKey, ...body } = params;
+  const { issueIdOrKey, notifyUsers, ...body } = params;
   return ctx.request({
     method: "put",
     path: "/rest/api/2/issue/{issueIdOrKey}/assignee",
     pathParams: { issueIdOrKey },
+    query: { notifyUsers },
     headers: options?.headers,
     body: body,
     signal: options?.signal,
@@ -1184,6 +1209,7 @@ export function getTransitions(
  *  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
  *
  * @param params.issueIdOrKey - The ID or key of the issue.
+ * @param params.preferFieldAssociatedErrors - EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn't part of the contract and can change without notice.
  * @returns Returned if the request is successful.
  */
 export function doTransition(
@@ -1191,6 +1217,14 @@ export function doTransition(
   params: IssueUpdateDetails & {
     /** The ID or key of the issue. */
     issueIdOrKey: string;
+    /**
+     * EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn't part of the contract and can change without notice.
+     *
+     * @default false
+     */
+    preferFieldAssociatedErrors?: boolean;
+    /** @default true */
+    notifyUsers?: boolean;
   },
   options?: {
     headers?: Record<string, string | number | boolean>;
@@ -1198,11 +1232,12 @@ export function doTransition(
     extensions?: Record<string, unknown>;
   }
 ): Promise<unknown> {
-  const { issueIdOrKey, ...body } = params;
+  const { issueIdOrKey, preferFieldAssociatedErrors, notifyUsers, ...body } = params;
   return ctx.request({
     method: "post",
     path: "/rest/api/2/issue/{issueIdOrKey}/transitions",
     pathParams: { issueIdOrKey },
+    query: { preferFieldAssociatedErrors, notifyUsers },
     headers: options?.headers,
     body: body,
     signal: options?.signal,
@@ -1322,6 +1357,7 @@ export function createIssuesService(ctx: ClientContext) {
      * **[Permissions](#permissions) required:** *Browse projects* and *Create issues* [project permissions](https://confluence.atlassian.com/x/yodKLg) for the project in which the issue or subtask is created.
      *
      * @param params.updateHistory - Whether the project in which the issue is created is added to the user's **Recently viewed** project list, as shown under **Projects** in Jira. When provided, the issue type and request type are added to the user's history for a project. These values are then used to provide defaults on the issue create screen.
+     * @param params.preferFieldAssociatedErrors - EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn't part of the contract and can change without notice.
      * @returns Returned if the request is successful.
      */
     createIssue(
@@ -1332,6 +1368,14 @@ export function createIssuesService(ctx: ClientContext) {
          * @default false
          */
         updateHistory?: boolean;
+        /**
+         * EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn't part of the contract and can change without notice.
+         *
+         * @default false
+         */
+        preferFieldAssociatedErrors?: boolean;
+        /** @default true */
+        notifyUsers?: boolean;
       },
       options?: {
         headers?: Record<string, string | number | boolean>;
@@ -1351,6 +1395,8 @@ export function createIssuesService(ctx: ClientContext) {
      *
      *  *  you can't archive subtasks directly, only through their parent issues
      *  *  you can only archive issues from software, service management, and business projects
+     *
+     * To check whether an issue is archived, and who archived it, use the `softArchived` field returned by [Get issue](#api-rest-api-2-issue-issueidorkey-get) and [Bulk fetch issues](#api-rest-api-2-issue-bulkfetch-post).
      *
      * **[Permissions](#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
      *
@@ -1382,6 +1428,8 @@ export function createIssuesService(ctx: ClientContext) {
      *
      *  *  you can't archive subtasks directly, only through their parent issues
      *  *  you can only archive issues from software, service management, and business projects
+     *
+     * To check whether an issue is archived, and who archived it, use the `softArchived` field returned by [Get issue](#api-rest-api-2-issue-issueidorkey-get) and [Bulk fetch issues](#api-rest-api-2-issue-bulkfetch-post).
      *
      * **[Permissions](#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
      *
@@ -1421,7 +1469,10 @@ export function createIssuesService(ctx: ClientContext) {
      * @returns Returned if any of the issue or subtask creation requests were successful. A request may be unsuccessful when it: *  is missing required fields. *  contains invalid field values. *  contains fields that cannot be set for the issue type. *  is by a user who does not have the necessary permission. *  is to create a subtype in a project different that of the parent issue. *  is for a subtask when the option to create subtasks is disabled. *  is invalid for any other reason.
      */
     createIssues(
-      params: IssuesUpdateBean,
+      params: IssuesUpdateBean & {
+        /** @default true */
+        notifyUsers?: boolean;
+      },
       options?: {
         headers?: Record<string, string | number | boolean>;
         signal?: AbortSignal;
@@ -1686,6 +1737,8 @@ export function createIssuesService(ctx: ClientContext) {
      *  *  you can't unarchive subtasks directly, only through their parent issues
      *  *  you can only unarchive issues from software, service management, and business projects
      *
+     * To check whether an issue is archived, and who archived it, use the `softArchived` field returned by [Get issue](#api-rest-api-2-issue-issueidorkey-get) and [Bulk fetch issues](#api-rest-api-2-issue-bulkfetch-post).
+     *
      * **[Permissions](#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
      *
      * **License required:** Premium or Enterprise
@@ -1905,6 +1958,8 @@ export function createIssuesService(ctx: ClientContext) {
          * @default "false"
          */
         deleteSubtasks?: "true" | "false";
+        /** @default true */
+        notifyUsers?: boolean;
       },
       options?: {
         headers?: Record<string, string | number | boolean>;
@@ -1939,6 +1994,8 @@ export function createIssuesService(ctx: ClientContext) {
       params: User & {
         /** The ID or key of the issue to be assigned. */
         issueIdOrKey: string;
+        /** @default true */
+        notifyUsers?: boolean;
       },
       options?: {
         headers?: Record<string, string | number | boolean>;
@@ -2189,12 +2246,21 @@ export function createIssuesService(ctx: ClientContext) {
      *  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
      *
      * @param params.issueIdOrKey - The ID or key of the issue.
+     * @param params.preferFieldAssociatedErrors - EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn't part of the contract and can change without notice.
      * @returns Returned if the request is successful.
      */
     doTransition(
       params: IssueUpdateDetails & {
         /** The ID or key of the issue. */
         issueIdOrKey: string;
+        /**
+         * EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn't part of the contract and can change without notice.
+         *
+         * @default false
+         */
+        preferFieldAssociatedErrors?: boolean;
+        /** @default true */
+        notifyUsers?: boolean;
       },
       options?: {
         headers?: Record<string, string | number | boolean>;

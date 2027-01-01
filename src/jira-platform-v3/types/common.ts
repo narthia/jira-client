@@ -2432,8 +2432,6 @@ export interface WorkManagementNavigationInfo {
 
 /** Properties that identify a workflow. */
 export interface WorkflowId {
-  /** **Deprecated:** Whether the workflow is in the draft state. The 'draft' parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147). */
-  draft?: boolean;
   /** The name of the workflow. */
   name: string;
 }

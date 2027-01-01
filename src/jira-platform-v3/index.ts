@@ -118,7 +118,7 @@ export type { ClientConfig, ClientContext, SdkConfig, Transport };
 export function createPlatformV3Sdk(config: SdkConfig) {
   const ctx = createClient(config);
   return {
-    /** Use the APIs to invoke agents in bulk for multiple issues. Bulk invocation responses report session-start outcomes; the agent's work continues asynchronously. */
+    /** Use the APIs to invoke agents in bulk for multiple issues, and to list the agent sessions on issues. Bulk invocation responses report session-start outcomes; the agent's work continues asynchronously. */
     agents: createAgentsService(ctx),
     /** This resource represents an announcement banner. Use it to retrieve and update banner configuration. */
     announcementBanner: createAnnouncementBannerService(ctx),

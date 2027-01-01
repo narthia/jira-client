@@ -30,6 +30,8 @@ export interface ServerInformation {
   deploymentType?: string;
   /** The display URL of the Jira instance. */
   displayUrl?: string;
+  /** The display URL of the CSM support site. */
+  displayUrlCSMHelpSeeker?: string;
   /** The display URL of Confluence. */
   displayUrlConfluence?: string;
   /** The display URL of the Servicedesk Help Center. */

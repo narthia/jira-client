@@ -100,7 +100,7 @@ export interface CreateSchedulingRequest {
   /** The estimation unit for the plan. This must be "StoryPoints", "Days" or "Hours". */
   estimation: "StoryPoints" | "Days" | "Hours";
   /** The inferred dates for the plan. This must be "None", "SprintDates" or "ReleaseDates". */
-  inferredDates?: "None" | "SprintDates" | "ReleaseDates";
+  inferredDates?: "None" | "SprintDates" | "ReleaseDates" | "AnySprintDates";
   /** The start date field for the plan. */
   startDate?: CreateDateFieldRequest;
 }
@@ -233,7 +233,7 @@ export interface GetSchedulingResponse {
   /** The estimation unit for the plan. This is "StoryPoints", "Days" or "Hours". */
   estimation: "StoryPoints" | "Days" | "Hours";
   /** The inferred dates for the plan. This is "None", "SprintDates" or "ReleaseDates". */
-  inferredDates: "None" | "SprintDates" | "ReleaseDates";
+  inferredDates: "None" | "SprintDates" | "ReleaseDates" | "AnySprintDates";
   /** The start date field for the plan. */
   startDate: GetDateFieldResponse;
 }

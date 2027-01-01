@@ -3,7 +3,7 @@
 // These are intentionally unpinned: the `?_v=<deploy>` query Atlassian's docs
 // site appends is a docs-site deploy number (identical across all four specs),
 // and a stale value 404s once that deploy is garbage-collected. The query-free
-// URLs serve the current spec and are what the spec-sync pipeline fetches.
+// URLs serve the current spec and are fetched during SDK generation.
 
 export const JIRA_PLATFORM_V2_URL =
   "https://dac-static.atlassian.com/cloud/jira/platform/swagger.v3.json";

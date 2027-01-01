@@ -95,10 +95,7 @@
     "check:fix": "vp check --fix",
     "dev": "vp pack --watch",
     "generate": "openapi-sdk-generator -c ./narthia.config.ts && bun run check:fix",
-    "prepublishOnly": "vp run check && vp run build",
-    "spec-sync": "node spec-sync/sync.ts",
-    "spec-sync:baseline": "node spec-sync/sync.ts --write-baseline",
-    "spec-sync:dry-run": "node spec-sync/sync.ts --dry-run"
+    "prepublishOnly": "vp run check && vp run build"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.1",
